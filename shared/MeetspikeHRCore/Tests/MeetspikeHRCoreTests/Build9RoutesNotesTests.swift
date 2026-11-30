@@ -89,10 +89,10 @@ final class Build9ReleaseNotesTests: XCTestCase {
     private var build9: ReleaseNotes.Release? { ReleaseNotes.all.first { $0.build == 9 } }
 
     func testBuild9IsStillListedAndIsVersion1Point2() throws {
-        XCTAssertEqual(ReleaseNotes.all.map(\.build), [12, 11, 10, 9, 8, 7, 6, 5, 4])
+        XCTAssertEqual(ReleaseNotes.all.map(\.build), [13, 12, 11, 10, 9, 8, 7, 6, 5, 4])
         let release = try XCTUnwrap(build9)
         XCTAssertEqual(release.version, "1.2")
-        XCTAssertEqual(ReleaseNotes.all.first?.build, 12)
+        XCTAssertEqual(ReleaseNotes.all.first?.build, 13)
     }
 
     func testEarlierReleasesKeepTheirVersions() {
@@ -150,7 +150,7 @@ final class Build9ReleaseNotesTests: XCTestCase {
         XCTAssertEqual(ReleaseNotes.unseen(lastSeen: 9, current: 10).map(\.build), [10])
         XCTAssertEqual(ReleaseNotes.unseen(lastSeen: 8, current: 10).map(\.build), [10, 9])
         XCTAssertEqual(ReleaseNotes.unseen(lastSeen: 10, current: 10), [])
-        XCTAssertEqual(ReleaseNotes.unseen(lastSeen: 3, current: 12), ReleaseNotes.all, "build 12 is the newest note now")
+        XCTAssertEqual(ReleaseNotes.unseen(lastSeen: 3, current: 13), ReleaseNotes.all, "build 13 is the newest note now")
         XCTAssertEqual(ReleaseNotes.unseen(lastSeen: 3, current: 10), ReleaseNotes.all.filter { $0.build <= 10 })
     }
 

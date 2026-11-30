@@ -91,7 +91,7 @@ final class DatesModel: ObservableObject {
         switch failure {
         case .offline: "Can't reach Meetspike. Check your connection."
         case .accessRejected: "Sign-in needed. Check your Access token in Menu."
-        case .notConfigured: "Add your Meetspike URL in Menu."
+        case .notConfigured: "Meetspike needs your own server first. Open Menu to set it up."
         case .other(let message): message
         }
     }
@@ -103,6 +103,9 @@ struct DatesScreen: View {
     @EnvironmentObject private var env: AppEnvironment
     @StateObject private var model = DatesModel()
     @State private var showPicker = false
+    @EnvironmentObject private var phone: PhoneModel
+    /// Phone settings from the no-server card. Held here, not in the card: pairing removes the card mid-flow.
+    @State private var showServerSettings = false
 
     var body: some View {
         NavigationStack {
@@ -145,6 +148,7 @@ struct DatesScreen: View {
             .sheet(isPresented: $showPicker) {
                 DatePickerSheet(start: env.datesSpan.start, end: env.datesSpan.end)
             }
+            .sheet(isPresented: $showServerSettings) { SettingsView(model: phone) }
         }
     }
 
@@ -174,6 +178,9 @@ struct DatesScreen: View {
                 icon: "lock.trianglebadge.exclamationmark", title: "Sign-in needed",
                 message: "Meetspike turned this phone away. Check your Access token in Menu.",
                 actionTitle: "Open Menu", action: { env.openMore() })
+        case .notConfigured where !phone.syncConfigured:
+            // Only with no server at all: a saved URL with unreadable secrets also throws `.notConfigured`.
+            ServerSetupCard(haveServer: { showServerSettings = true })
         case .notConfigured:
             DatesStateCard(
                 icon: "link", title: "Not set up", message: DatesModel.text(for: failure),

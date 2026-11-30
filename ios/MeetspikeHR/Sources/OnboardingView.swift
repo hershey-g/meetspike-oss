@@ -75,6 +75,7 @@ struct OnboardingView: View {
                 Bullet(symbol: "calendar.badge.clock", text: "Listens from 5 minutes before each meeting until 10 minutes after.")
                 Bullet(symbol: "lock.iphone", text: "Keeps working with the screen locked once it's connected.")
                 Bullet(symbol: "hand.raised", text: "Meeting titles stay on this iPhone. Only times and heart rate are uploaded.")
+                Bullet(symbol: "server.rack", text: "Runs on your own Meetspike server in your Cloudflare account. Your AI can set it up in about 15 to 20 minutes.")
             }
         case .broadcast:
             Page(symbol: "dot.radiowaves.left.and.right", title: "Turn on HR Broadcast",
@@ -109,7 +110,7 @@ struct OnboardingView: View {
                 Checklist(label: "Reminders", ok: model.reminderAccess == .authorized || model.reminderAccess == .provisional,
                           missing: "Optional. Enable reminders in Settings any time.")
                 Checklist(label: "Meetspike sync", ok: model.syncConfigured,
-                          missing: "Add your Meetspike URL and ingest secret")
+                          missing: "Needs your own Meetspike server. Set it up from Menu any time.")
             }
         }
     }

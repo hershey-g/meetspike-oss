@@ -1,7 +1,7 @@
 import MeetspikeHRCore
 import SwiftUI
 
-/// More: sync, what to show, connections, the AI key, setup links and phone settings.
+/// More: sync, what to show, connections, the API key, setup links and phone settings.
 struct MoreScreen: View {
     @EnvironmentObject private var env: AppEnvironment
     @EnvironmentObject private var model: PhoneModel
@@ -46,20 +46,25 @@ struct MoreScreen: View {
     var body: some View {
         NavigationStack {
             List {
-                if let loadError {
-                    Section { errorRow(loadError) }
-                } else if fromCache, let loadedAt {
-                    Section {
-                        Label("Offline, showing data from \(loadedAt.formatted(date: .abbreviated, time: .shortened))", systemImage: "wifi.slash")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                if needsServer {
+                    // A fresh install: no server to load from. Say what the app needs instead of five red errors.
+                    Section { ServerSetupCard(haveServer: { showSettings = true }, framed: false) }
+                } else {
+                    if let loadError {
+                        Section { errorRow(loadError) }
+                    } else if fromCache, let loadedAt {
+                        Section {
+                            Label("Offline, showing data from \(loadedAt.formatted(date: .abbreviated, time: .shortened))", systemImage: "wifi.slash")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    dataSection
+                    displaySection
+                    connectionsSection
+                    calendarsSection
+                    askSection
                 }
-                dataSection
-                displaySection
-                connectionsSection
-                calendarsSection
-                askSection
                 setupSection
                 phoneSection
                 crashReportsSection
@@ -222,8 +227,8 @@ struct MoreScreen: View {
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("AI key").foregroundStyle(.primary)
-                        Text("Chat with your data").font(.footnote).foregroundStyle(.secondary)
+                        Text("API key").foregroundStyle(.primary)
+                        Text("Your Claude API key, so Ask can use AI").font(.footnote).foregroundStyle(.secondary)
                     }
                     Spacer()
                     if askStatus == nil {
@@ -374,6 +379,9 @@ struct MoreScreen: View {
 
     // MARK: State
 
+    /// No usable Meetspike URL saved yet (and not a demo): every load would fail with `.notConfigured`.
+    private var needsServer: Bool { !model.syncConfigured && !model.isDemo }
+
     private var originURL: URL? {
         let origin = model.origin
         return origin.isEmpty ? nil : URL(string: origin)
@@ -422,6 +430,8 @@ struct MoreScreen: View {
     }
 
     private func loadOnce() async {
+        // Nothing to load until a server is connected. The setup card stands in for the sections.
+        if needsServer { return }
         // Read together, before any await: answers for an older connection are dropped.
         let connection = env.connectionRevision
         let api = env.api

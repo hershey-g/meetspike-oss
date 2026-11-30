@@ -34,6 +34,10 @@ public enum ReleaseNotes {
     }
 
     public static let all: [Release] = [
+        Release(build: 13, version: "1.2", date: "2026-11-30", items: [
+            "New install? The app now says it needs your own Meetspike server, with a setup prompt to copy for your AI.",
+            "The Ask key row in Menu is now called API key.",
+        ]),
         Release(build: 12, version: "1.2", date: "2026-11-25", items: [
             "Lock Screen heart rate is now During meetings: it ends with the meeting. Change it in Menu, This iPhone.",
             "The Dynamic Island now shows how much time is left in the meeting.",

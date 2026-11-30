@@ -4,20 +4,20 @@ This walks you through the iPhone app, from install to your first live heart rat
 
 The app does two things. It shows the same dashboard as your Worker's web page (Today, Dates, People, Ask). It also listens to your WHOOP strap over Bluetooth during meetings and sends the heart rate to your Worker. The phone never uploads the meeting titles in its calendar. Everything it sends goes to your own Worker: heart rate and meeting times, what you do in the app (meeting choices, calendar picks, searches, company names, Ask questions, your AI key), crash reports (you can turn those off), and the token Apple gives it for push reminders. When you use Ask, your Worker sends the question and the data it needs to Anthropic.
 
-The app is not on the App Store. You install it through TestFlight.
+Get it on the App Store (search **Meetspike**), or through TestFlight for test builds.
+
+The app needs your own Meetspike server to show anything. Until one is connected, the app shows **Meetspike runs on your own server** with a **Copy setup prompt** button: paste that prompt into your AI coding agent (Claude Code, Codex, Grok) on your computer and it sets the server up with you in about 15 to 20 minutes.
 
 ## What you need first
 
-- **A running Worker.** That is your own copy of Meetspike on Cloudflare. If you do not have one yet, follow [Set it up](../README.md#set-it-up) in the README first.
+- **A running Worker.** That is your own copy of Meetspike on Cloudflare. If you do not have one yet, follow [Set it up](../README.md#set-it-up) in the README first, or copy the setup prompt from the app and let your AI do it.
 - **An iPhone on iOS 17 or later.**
 - **A WHOOP strap**, with the WHOOP app on the same phone, for live heart rate. No WHOOP? See [Without a WHOOP](#without-a-whoop).
 - **Your meetings on this iPhone.** Add the Google account that holds your meetings to the iPhone's Calendar app. The app reads meetings from there.
 
 ## Get the app
 
-1. Ask whoever runs your Meetspike for a TestFlight invite to the Meetspike app.
-2. Install the **TestFlight** app from the App Store.
-3. Open the invite on your iPhone and tap **Install**.
+Install **Meetspike** from the App Store. For test builds, ask whoever runs your Meetspike for a TestFlight invite, install the **TestFlight** app, open the invite on your iPhone and tap **Install**.
 
 If you would rather build it yourself, see [If you build it yourself](#if-you-build-it-yourself).
 

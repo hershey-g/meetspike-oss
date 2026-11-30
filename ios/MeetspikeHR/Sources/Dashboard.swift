@@ -161,17 +161,7 @@ struct Dashboard: View {
     // MARK: Setup
 
     private var setupCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Connect to Meetspike", systemImage: "link.badge.plus")
-                .font(.headline)
-            Text("Add your Meetspike URL and ingest secret so heart rate reaches your dashboard.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Button("Set Up Sync") { showSettings = true }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.buttonFill)
-        }
-        .card()
+        ServerSetupCard(haveServer: { showSettings = true })
     }
 
     private func updateCard(build: Int) -> some View {
