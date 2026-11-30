@@ -104,8 +104,8 @@ struct DatesScreen: View {
     @StateObject private var model = DatesModel()
     @State private var showPicker = false
     @EnvironmentObject private var phone: PhoneModel
-    /// Phone settings from the no-server card. Held here, not in the card: pairing removes the card mid-flow.
-    @State private var showServerSettings = false
+    /// The setup code scanner from the no-server card. Held here, not in the card: pairing removes the card mid-flow.
+    @State private var showScanner = false
 
     var body: some View {
         NavigationStack {
@@ -148,7 +148,7 @@ struct DatesScreen: View {
             .sheet(isPresented: $showPicker) {
                 DatePickerSheet(start: env.datesSpan.start, end: env.datesSpan.end)
             }
-            .sheet(isPresented: $showServerSettings) { SettingsView(model: phone) }
+            .sheet(isPresented: $showScanner) { PairingSheet(model: phone, start: .scan) }
         }
     }
 
@@ -180,7 +180,7 @@ struct DatesScreen: View {
                 actionTitle: "Open Menu", action: { env.openMore() })
         case .notConfigured where !phone.syncConfigured:
             // Only with no server at all: a saved URL with unreadable secrets also throws `.notConfigured`.
-            ServerSetupCard(haveServer: { showServerSettings = true })
+            ServerSetupCard(haveServer: { showScanner = true })
         case .notConfigured:
             DatesStateCard(
                 icon: "link", title: "Not set up", message: DatesModel.text(for: failure),

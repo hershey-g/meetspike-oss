@@ -34,6 +34,8 @@ struct MoreScreen: View {
 
     @State private var showPrivacy = false
     @State private var showSettings = false
+    /// The setup code scanner, straight from the no-server card.
+    @State private var showScanner = false
     @State private var showCalendars = false
     @State private var confirmRemoveKey = false
     @State private var isRemovingKey = false
@@ -48,7 +50,7 @@ struct MoreScreen: View {
             List {
                 if needsServer {
                     // A fresh install: no server to load from. Say what the app needs instead of five red errors.
-                    Section { ServerSetupCard(haveServer: { showSettings = true }, framed: false) }
+                    Section { ServerSetupCard(haveServer: { showScanner = true }, framed: false) }
                 } else {
                     if let loadError {
                         Section { errorRow(loadError) }
@@ -89,6 +91,9 @@ struct MoreScreen: View {
             }
             .sheet(isPresented: $showSettings) {
                 SettingsView(model: model)
+            }
+            .sheet(isPresented: $showScanner) {
+                PairingSheet(model: model, start: .scan)
             }
             .navigationDestination(isPresented: $showCalendars) {
                 CalendarsScreen()

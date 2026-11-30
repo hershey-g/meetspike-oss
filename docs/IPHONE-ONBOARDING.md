@@ -32,7 +32,7 @@ The first time you open Meetspike, it shows six short screens. Each one says why
 | **Know when meetings start** | Tap **Allow Calendar Access**. |
 | **Hear your WHOOP** | Tap **Allow Bluetooth**. |
 | **Get a nudge** | Tap **Allow Notifications**, or **Not Now** to skip it. |
-| **Ready when you are** | Check the list (Calendar, Bluetooth, Reminders, Meetspike sync). Tap **Get Started**. If sync is not set up yet, tap **Set Up Sync**. |
+| **Ready when you are** | Check the list (Calendar, Bluetooth, Reminders, Meetspike sync). If you have no server yet, tap **Copy setup prompt** and give it to your AI, or tap **Scan setup code** if you have one. Tap **Get Started**. |
 
 If you tap **Not Now** or deny something, you can change it later under **Menu → Phone settings**, or in the iOS Settings app.
 
