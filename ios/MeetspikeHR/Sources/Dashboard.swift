@@ -9,6 +9,8 @@ struct Dashboard: View {
     @ObservedObject var replay: ReplaySync
     @EnvironmentObject private var env: AppEnvironment
     @State private var showSettings = false
+    /// The setup code scanner, straight from the no-server card.
+    @State private var showScanner = false
     @State private var showLockScreenPicker = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -103,6 +105,7 @@ struct Dashboard: View {
         }
         .sensoryFeedback(.success, trigger: hapticTick)
         .sheet(isPresented: $showSettings) { SettingsView(model: model) }
+        .sheet(isPresented: $showScanner) { PairingSheet(model: model, start: .scan) }
         .sheet(isPresented: $showLockScreenPicker) { LockScreenHeartRateSheet(model: model) }
         .fullScreenCover(isPresented: Binding(
             get: { !model.onboardingComplete }, set: { if !$0 { model.finishOnboarding() } }
@@ -161,17 +164,7 @@ struct Dashboard: View {
     // MARK: Setup
 
     private var setupCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Connect to Meetspike", systemImage: "link.badge.plus")
-                .font(.headline)
-            Text("Add your Meetspike URL and ingest secret so heart rate reaches your dashboard.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            Button("Set Up Sync") { showSettings = true }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.buttonFill)
-        }
-        .card()
+        ServerSetupCard(haveServer: { showScanner = true })
     }
 
     private func updateCard(build: Int) -> some View {

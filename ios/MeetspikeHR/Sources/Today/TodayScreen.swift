@@ -13,6 +13,9 @@ struct TodayScreen: View {
     /// Re-read every 15 seconds so "In progress" and the live meeting follow the clock.
     @State private var now = Date()
     @State private var showPicker = false
+    @EnvironmentObject private var phone: PhoneModel
+    /// The setup code scanner from the no-server card. Held here, not in the card: pairing removes the card mid-flow.
+    @State private var showScanner = false
     /// The meeting menu: the "Just this one" question and the times sheet.
     @StateObject private var actions = MeetingActionController()
     /// Bumped when a choice is queued or sent, so the rows read the waiting edits again.
@@ -98,6 +101,7 @@ struct TodayScreen: View {
         .sheet(isPresented: $showPicker) {
             DatePickerSheet(start: pickerDay, end: pickerDay)
         }
+        .sheet(isPresented: $showScanner) { PairingSheet(model: phone, start: .scan) }
         .environmentObject(actions)
         .meetingActionDialogs(actions, zone: env.timeZone, env: env)
         .onChange(of: scenePhase) { _, phase in
@@ -119,7 +123,12 @@ struct TodayScreen: View {
             } else if let failure = model.failure {
                 // Keep the date bar so a day that fails can be left: the day before may be saved.
                 dateBar(label: dayLabel(env.selectedDay), sub: "", canGoNext: TodayLogic.dateBar(day: env.selectedDay, today: env.today).canGoNext)
-                TodayFailureView(failure: failure, retry: { reloadToken += 1 }, openMore: { env.openMore() })
+                // Only with no server at all: a saved URL with unreadable secrets also throws `.notConfigured`.
+                if failure.kind == .notConfigured, !phone.syncConfigured {
+                    ServerSetupCard(haveServer: { showScanner = true })
+                } else {
+                    TodayFailureView(failure: failure, retry: { reloadToken += 1 }, openMore: { env.openMore() })
+                }
             } else {
                 dateBar(label: dayLabel(env.selectedDay), sub: "", canGoNext: TodayLogic.dateBar(day: env.selectedDay, today: env.today).canGoNext)
                 TodayLoadingView()

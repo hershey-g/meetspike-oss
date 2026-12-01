@@ -25,7 +25,7 @@ public enum APIError: Error, Equatable, Sendable {
         case .offline: "Can't reach Meetspike. Check your connection."
         case .decoding: "Meetspike sent something unexpected. Try again."
         case .invalidRequest: "That request isn't valid."
-        case .notConfigured: "Add your Meetspike URL in Menu."
+        case .notConfigured: "Meetspike needs your own server first. Open Menu to set it up."
         }
     }
 

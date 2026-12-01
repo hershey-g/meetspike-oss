@@ -532,8 +532,10 @@ final class Build12CompactLabelTests: XCTestCase {
 // MARK: - Version and What's new
 
 final class Build12ReleaseTests: XCTestCase {
-    func testBuild12IsTheNewestReleaseNote() throws {
-        let release = try XCTUnwrap(ReleaseNotes.all.first)
+    private var build12: ReleaseNotes.Release? { ReleaseNotes.all.first { $0.build == 12 } }
+
+    func testBuild12ReleaseNote() throws {
+        let release = try XCTUnwrap(build12)
         XCTAssertEqual(release.build, 12)
         XCTAssertFalse(release.items.isEmpty)
         let text = release.items.joined(separator: " ").lowercased()
@@ -549,7 +551,7 @@ final class Build12ReleaseTests: XCTestCase {
     }
 
     func testTheLockScreenNoteIsTheFixPassText() throws {
-        let release = try XCTUnwrap(ReleaseNotes.all.first)
+        let release = try XCTUnwrap(build12)
         XCTAssertTrue(
             release.items.contains("Lock Screen heart rate is now During meetings: it ends with the meeting. Change it in Menu, This iPhone."),
             "the note says it ends with the meeting"
@@ -559,28 +561,28 @@ final class Build12ReleaseTests: XCTestCase {
     }
 
     func testBuilds12And11AreBothListed() {
-        XCTAssertEqual(Array(ReleaseNotes.all.map(\.build).prefix(3)), [12, 11, 10])
+        XCTAssertEqual(Array(ReleaseNotes.all.map(\.build).prefix(4)), [13, 12, 11, 10])
         XCTAssertEqual(Set(ReleaseNotes.all.map(\.build)).count, ReleaseNotes.all.count, "one note per build")
     }
 
     func testTestFlightNotesAndWhatsNewForBuild12() throws {
         let text = try XCTUnwrap(ReleaseNotes.notesText(build: 12))
         XCTAssertTrue(text.hasPrefix("- "))
-        XCTAssertEqual(text.components(separatedBy: "\n").count, try XCTUnwrap(ReleaseNotes.all.first).items.count)
+        XCTAssertEqual(text.components(separatedBy: "\n").count, try XCTUnwrap(build12).items.count)
         let update = WhatsNew.decide(stored: 11, existingInstall: true, current: 12)
         XCTAssertEqual(update.releases.map(\.build), [12])
         XCTAssertEqual(update.store, 12)
         XCTAssertEqual(ReleaseNotes.unseen(lastSeen: nil, current: 12), [], "a fresh install sees nothing")
     }
 
-    func testProjectIsBuild12WithOneBuildNumber() throws {
+    func testProjectHasOneBuildNumber() throws {
         let yml = try B12.read("ios/MeetspikeHR/project.yml")
         let values = yml.components(separatedBy: "\n").compactMap { line -> String? in
             guard let range = line.range(of: "CURRENT_PROJECT_VERSION:") else { return nil }
             return line[range.upperBound...].trimmingCharacters(in: .whitespaces)
         }
         XCTAssertFalse(values.isEmpty)
-        XCTAssertEqual(Set(values), ["\"12\""], "a single build value, 12, on every target")
+        XCTAssertEqual(Set(values).count, 1, "a single build value on every target")
     }
 
     func testNewestNoteMatchesTheProjectVersion() throws {
